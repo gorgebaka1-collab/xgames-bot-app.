@@ -1,0 +1,114 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>XGames Bot App</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080c14;color:#f5f7ff;font-family:Arial,sans-serif;padding:20px}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:25px}
+h1{color:#53e5a0;font-size:25px}
+.card{background:#141c29;border:1px solid #293548;border-radius:15px;padding:20px;margin:15px 0}
+input,button,select{width:100%;padding:14px;border-radius:9px;border:1px solid #35435a;background:#0c1320;color:white;font-size:16px;margin-top:10px}
+button{background:#16a36a;border:0;font-weight:bold;cursor:pointer}
+button:active{opacity:.8}
+.games{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.games button{background:#202c40}
+.games button.active{background:#168a5b}
+.stat{display:flex;justify-content:space-between;margin:12px 0}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:15px}
+.cell{background:#27364b;padding:15px 3px;text-align:center;border-radius:7px}
+.cell.active{background:#15945e}
+small{color:#9caac0}
+#dashboard{display:none}
+</style>
+</head>
+<body>
+
+<header>
+<h1>✦ XGAMES BOT</h1>
+<span>● ONLINE</span>
+</header>
+
+<section class="card" id="login">
+<h2>Connexion au compte</h2>
+<p><small>Entre ton identifiant de compte</small></p>
+<input id="account" placeholder="Ton ID de compte">
+<button onclick="connect()">Se connecter</button>
+<p id="message"></p>
+</section>
+
+<main id="dashboard">
+<section class="card">
+<h2>Dashboard</h2>
+<div class="stat"><span>Compte</span><strong id="user"></strong></div>
+<div class="stat"><span>Solde</span><strong id="balance">Non disponible</strong></div>
+<div class="stat"><span>Synchronisation</span><strong>En attente de l'API</strong></div>
+</section>
+
+<section class="card">
+<h3>Choisir un jeu</h3>
+<div class="games">
+<button onclick="choose('CrshP',this)">CrshP</button>
+<button onclick="choose('Apple',this)">Apple</button>
+<button onclick="choose('Swamp',this)">Swamp</button>
+<button onclick="choose('D7',this)">D7</button>
+</div>
+<h3 id="selected">Sélectionne un jeu</h3>
+</section>
+
+<section class="card">
+<h3>Suivi des paliers</h3>
+<p><small>Grille de démonstration</small></p>
+<div class="grid" id="levels"></div>
+</section>
+
+<section class="card">
+<h3>Synchronisation API</h3>
+<p><small>La connexion à l'API officielle n'est pas encore configurée.</small></p>
+<button onclick="alert('Connecteur API à configurer')">Configurer la synchronisation</button>
+</section>
+
+<section class="card">
+<h3>Historique des sessions</h3>
+<p id="history"><small>Aucune session enregistrée.</small></p>
+<button onclick="logout()">Déconnexion</button>
+</section>
+</main>
+
+<script>
+function connect(){
+ const id=document.getElementById('account').value.trim();
+ if(!id){
+  document.getElementById('message').textContent='Entre ton identifiant.';
+  return;
+ }
+ document.getElementById('user').textContent=id;
+ document.getElementById('login').style.display='none';
+ document.getElementById('dashboard').style.display='block';
+}
+function choose(game,button){
+ document.querySelectorAll('.games button').forEach(b=>b.classList.remove('active'));
+ button.classList.add('active');
+ document.getElementById('selected').textContent='Jeu sélectionné : '+game;
+ const grid=document.getElementById('levels');
+ grid.innerHTML='';
+ for(let i=1;i<=20;i++){
+  const cell=document.createElement('div');
+  cell.className='cell';
+  cell.textContent=i;
+  cell.onclick=()=>cell.classList.toggle('active');
+  grid.appendChild(cell);
+ }
+}
+function logout(){
+ document.getElementById('dashboard').style.display='none';
+ document.getElementById('login').style.display='block';
+ document.getElementById('account').value='';
+ document.getElementById('message').textContent='';
+}
+</script>
+</body>
+</html>
